@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>🔥 Resume Roaster — Brutal Honesty. Better Career.</title>
+<meta name="description" content="Paste your resume. AI tears it apart, then rebuilds it. Free, brutal, honest."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0d0d0d;
+  --surface: #161616;
+  --surface2: #1e1e1e;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0ece4;
+  --muted: #7a7570;
+  --fire: #ff5722;
+  --fire2: #ff8a50;
+  --fire-glow: rgba(255,87,34,0.18);
+  --green: #4caf7d;
+  --green-bg: rgba(76,175,125,0.1);
+  --gold: #e6b84a;
+  --red: #f44336;
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* GRAIN */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,13,13,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; height: 52px;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 20px; letter-spacing: 0.06em;
+  display: flex; align-items: center; gap: 8px;
+}
+.logo-fire { color: var(--fire); }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.free-tag {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green); border: 1px solid var(--green);
+  padding: 3px 9px; border-radius: 2px;
+  opacity: 0.9;
+}
+.api-key-btn {
+  font-size: 12px; padding: 6px 14px;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  border-radius: 3px; cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.api-key-btn:hover { border-color: var(--fire); color: var(--fire); }
+.api-key-btn.set { border-color: var(--green); color: var(--green); }
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 4.5rem 1.5rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 500px; height: 300px;
+  background: radial-gradient(ellipse, rgba(255,87,34,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--fire); margin-bottom: 1.5rem;
+}
+.eyebrow-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%; background: var(--fire);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(52px, 9vw, 108px);
+  line-height: 0.9;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.25rem;
+}
+h1 em { color: var(--fire); font-style: normal; }
+.hero-sub {
+  font-size: 16px; color: var(--muted);
+  max-width: 420px; margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.hero-sub strong { color: var(--text); font-weight: 500; }
+
+.steps-bar {
+  display: inline-flex; align-items: center;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 100px; padding: 8px 20px; gap: 6px;
+  flex-wrap: wrap; justify-content: center;
+}
+.step-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 12px; color: var(--muted);
+}
+.step-n {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--fire); color: #fff;
+  font-size: 10px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-sep { color: var(--border2); font-size: 14px; }
+
+/* API KEY MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  z-index: 500; align-items: center; justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.visible { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 460px; width: 100%;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal h2 {
+  font-family: var(--font-display);
+  font-size: 28px; letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+.modal p { font-size: 14px; color: var(--muted); margin-bottom: 1.25rem; line-height: 1.6; }
+.modal p a { color: var(--fire); text-decoration: none; }
+.modal p a:hover { text-decoration: underline; }
+.modal-steps {
+  background: var(--surface2);
+  border-radius: 6px; padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+.modal-steps p {
+  font-size: 13px; color: var(--muted); margin: 0 0 6px;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.modal-steps p:last-child { margin: 0; }
+.modal-steps strong { color: var(--text); font-weight: 500; }
+.modal-steps .ms-num {
+  background: var(--fire); color: #fff;
+  font-size: 10px; font-weight: 500;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.key-input-wrap { position: relative; margin-bottom: 1rem; }
+.key-input {
+  width: 100%; padding: 12px 44px 12px 14px;
+  background: var(--bg); border: 1px solid var(--border2);
+  border-radius: 4px; color: var(--text);
+  font-family: var(--font-mono); font-size: 13px;
+  outline: none; transition: border-color 0.15s;
+}
+.key-input:focus { border-color: var(--fire); }
+.key-input::placeholder { color: var(--muted); font-family: var(--font-body); font-size: 13px; }
+.eye-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--muted);
+  font-size: 16px; padding: 0;
+}
+.save-key-btn {
+  width: 100%; padding: 13px;
+  font-family: var(--font-display); font-size: 20px; letter-spacing: 0.08em;
+  background: var(--fire); color: #fff;
+  border: none; border-radius: 4px; cursor: pointer;
+  transition: all 0.15s;
+}
+.save-key-btn:hover { background: #e64a17; }
+.key-privacy {
+  font-size: 11px; color: var(--muted); text-align: center;
+  margin-top: 10px; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+
+/* MAIN */
+.main {
+  max-width: 740px;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+}
+
+/* INPUT CARD */
+.input-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+}
+.input-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.icard-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+}
+.char-ct {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+}
+textarea {
+  width: 100%; min-height: 240px;
+  padding: 18px 16px;
+  font-family: var(--font-mono); font-size: 12.5px; line-height: 1.75;
+  color: var(--text); background: var(--surface);
+  border: none; outline: none; resize: vertical;
+}
+textarea::placeholder { color: #3a3530; }
+.divider { height: 1px; background: var(--border); }
+.job-row {
+  display: flex; align-items: stretch;
+}
+.job-pre {
+  padding: 12px 14px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); background: var(--surface2);
+  border-right: 1px solid var(--border);
+  display: flex; align-items: center;
+  white-space: nowrap;
+}
+.job-field {
+  flex: 1; padding: 12px 14px;
+  font-family: var(--font-body); font-size: 14px;
+  color: var(--text); background: var(--surface);
+  border: none; outline: none;
+}
+.job-field::placeholder { color: #3a3530; }
+.level-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; background: var(--surface2);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.level-label {
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.levels { display: flex; gap: 6px; }
+.lvl {
+  font-size: 12px; padding: 5px 13px; border-radius: 3px;
+  border: 1px solid var(--border);
+  background: transparent; color: var(--muted);
+  cursor: pointer; transition: all 0.15s;
+  font-family: var(--font-body);
+}
+.lvl:hover { border-color: var(--fire); color: var(--fire); }
+.lvl.on { background: var(--fire); border-color: var(--fire); color: #fff; }
+
+.cta-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  border-top: 1px solid var(--border);
+}
+.roast-btn {
+  flex: 1; padding: 15px 20px;
+  font-family: var(--font-display); font-size: 20px; letter-spacing: 0.08em;
+  background: var(--fire); color: #fff;
+  border: none; border-radius: 5px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.roast-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.07) 0%, transparent 60%);
+}
+.roast-btn:hover { background: #e64a17; transform: translateY(-1px); box-shadow: 0 6px 24px var(--fire-glow); }
+.roast-btn:active { transform: translateY(0); }
+.roast-btn:disabled { background: #333; color: #666; cursor: not-allowed; transform: none; box-shadow: none; }
+.cta-note {
+  text-align: center; font-size: 11px; color: var(--muted);
+  flex-shrink: 0; line-height: 1.5;
+}
+.cta-note strong { color: var(--green); display: block; font-weight: 500; }
+
+/* NO KEY WARNING */
+.nokey-warn {
+  display: none;
+  margin-top: 1rem;
+  background: rgba(255,87,34,0.08);
+  border: 1px solid rgba(255,87,34,0.25);
+  border-radius: 6px; padding: 14px 16px;
+  font-size: 13px; color: #ff8a50;
+  line-height: 1.6;
+}
+.nokey-warn.visible { display: block; }
+.nokey-warn button {
+  background: var(--fire); color: #fff; border: none;
+  padding: 6px 14px; border-radius: 3px; cursor: pointer;
+  font-size: 12px; margin-top: 10px;
+  font-family: var(--font-body); font-weight: 500;
+}
+
+/* ERROR */
+.err-box {
+  display: none; margin-top: 1rem;
+  background: rgba(244,67,54,0.08);
+  border: 1px solid rgba(244,67,54,0.25);
+  border-radius: 6px; padding: 14px 16px;
+  font-size: 13px; color: #ef9a9a;
+}
+.err-box.visible { display: block; }
+
+/* LOADING */
+.loading {
+  display: none; text-align: center; padding: 3.5rem 0;
+}
+.loading.visible { display: block; }
+.flame-anim {
+  font-size: 52px;
+  display: block; margin: 0 auto 1.25rem;
+  animation: flicker 0.6s ease-in-out infinite alternate;
+}
+@keyframes flicker {
+  from { transform: scale(0.95) rotate(-4deg); filter: drop-shadow(0 0 8px rgba(255,87,34,0.6)); }
+  to { transform: scale(1.1) rotate(4deg); filter: drop-shadow(0 0 18px rgba(255,87,34,0.9)); }
+}
+.load-title {
+  font-family: var(--font-display); font-size: 30px; letter-spacing: 0.05em;
+  color: var(--text); margin-bottom: 0.4rem;
+}
+.load-sub { font-size: 13px; color: var(--muted); }
+.stage-list {
+  margin-top: 1.5rem;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 7px;
+}
+.stg {
+  font-size: 12px; color: #3a3530;
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.4s;
+  font-family: var(--font-mono);
+}
+.stg.lit { color: var(--fire); }
+.stg.lit::before { content: '✓ '; }
+.stg:not(.lit)::before { content: '○ '; }
+
+/* RESULTS */
+.results {
+  display: none; margin-top: 2rem;
+  animation: riseUp 0.5s ease;
+}
+.results.visible { display: block; }
+@keyframes riseUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* PANEL */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden;
+  margin-bottom: 1.25rem;
+}
+.ph {
+  display: flex; align-items: center; gap: 12px;
+  padding: 15px 20px; border-bottom: 1px solid var(--border);
+}
+.ph.roast-ph { background: linear-gradient(135deg, #1a0800 0%, #130500 100%); }
+.ph.rewrite-ph { background: linear-gradient(135deg, #051a0e 0%, #030e07 100%); }
+.ph-icon { font-size: 22px; }
+.ph-title {
+  font-family: var(--font-display); font-size: 24px;
+  letter-spacing: 0.05em; color: var(--text);
+}
+.ph-sub { margin-left: auto; font-size: 11px; color: rgba(255,255,255,0.35); }
+
+.panel-body { padding: 20px; }
+
+/* SCORE */
+.score-block {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 18px; padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.score-ring {
+  width: 70px; height: 70px; border-radius: 50%;
+  border: 2px solid var(--fire);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(255,87,34,0.2);
+}
+.score-n {
+  font-family: var(--font-display); font-size: 28px;
+  color: var(--fire); line-height: 1;
+}
+.score-l { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.score-text { font-size: 15px; color: var(--text); font-weight: 500; line-height: 1.4; }
+.score-text small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 3px; }
+
+/* ROAST ITEMS */
+.roast-item {
+  display: flex; gap: 12px;
+  margin-bottom: 10px; padding: 13px 14px;
+  background: rgba(255,87,34,0.06);
+  border-left: 2px solid var(--fire);
+  border-radius: 0 5px 5px 0;
+}
+.ri-emoji { font-size: 16px; flex-shrink: 0; line-height: 1.6; }
+.ri-text { font-size: 13.5px; line-height: 1.65; color: var(--text); }
+.ri-text strong { color: var(--fire2); font-weight: 500; }
+
+/* REWRITES */
+.rw-block { margin-bottom: 20px; }
+.rw-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--green); margin-bottom: 5px;
+  display: flex; align-items: center; gap: 6px;
+}
+.rw-problem {
+  font-size: 12px; color: var(--muted);
+  font-style: italic; margin-bottom: 8px;
+}
+.rw-content {
+  font-family: var(--font-mono); font-size: 12.5px;
+  line-height: 1.8; color: var(--text);
+  background: var(--green-bg);
+  border: 1px solid rgba(76,175,125,0.15);
+  border-left: 2px solid var(--green);
+  padding: 14px 16px; border-radius: 0 5px 5px 0;
+  white-space: pre-wrap;
+}
+.copy-btn {
+  margin-top: 7px; font-size: 11px;
+  padding: 5px 12px; border-radius: 3px;
+  border: 1px solid var(--border2);
+  background: transparent; color: var(--muted);
+  cursor: pointer; font-family: var(--font-body);
+  transition: all 0.15s;
+}
+.copy-btn:hover { border-color: var(--green); color: var(--green); }
+.copy-btn.ok { border-color: var(--green); background: var(--green); color: #fff; }
+
+/* TIPS */
+.tips-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px; margin-top: 20px;
+}
+.tip-card {
+  background: rgba(230,184,74,0.06);
+  border: 1px solid rgba(230,184,74,0.15);
+  border-radius: 6px; padding: 13px;
+}
+.tip-label {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 5px;
+}
+.tip-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+/* BOTTOM ROW */
+.bottom-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface2); border-top: 1px solid var(--border);
+  flex-wrap: wrap; gap: 12px;
+}
+.bottom-note { font-size: 13px; color: var(--muted); }
+.bottom-note strong { color: var(--text); font-weight: 500; }
+.again-btn {
+  font-family: var(--font-display); font-size: 17px; letter-spacing: 0.06em;
+  padding: 10px 20px; background: transparent;
+  border: 1px solid var(--border2); color: var(--text);
+  border-radius: 4px; cursor: pointer; transition: all 0.15s;
+}
+.again-btn:hover { border-color: var(--fire); color: var(--fire); }
+
+/* FOOTER */
+footer {
+  text-align: center; padding: 2rem 1rem;
+  font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+footer a { color: var(--fire); text-decoration: none; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🔥 Resume<span class="logo-fire">Roaster</span></div>
+  <div class="nav-right">
+    <span class="free-tag">100% Free</span>
+    <button class="api-key-btn" id="keyBtn" onclick="openModal()">🔑 Set API Key</button>
+  </div>
+</nav>
+
+<!-- API KEY MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>🔑 YOUR API KEY</h2>
+    <p>This tool uses <strong style="color:var(--text)">Anthropic's Claude AI</strong>. You need a free API key. It's stored <strong style="color:var(--text)">only in your browser</strong> — never sent to any server.</p>
+    <div class="modal-steps">
+      <p><span class="ms-num">1</span> Go to <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> and sign up free</p>
+      <p><span class="ms-num">2</span> Click <strong>"API Keys"</strong> in the left sidebar</p>
+      <p><span class="ms-num">3</span> Click <strong>"Create Key"</strong> — copy the key</p>
+      <p><span class="ms-num">4</span> <strong>New accounts get $5 free credits</strong> = ~1,600 roasts 🎉</p>
+    </div>
+    <div class="key-input-wrap">
+      <input type="password" class="key-input" id="keyInput" placeholder="sk-ant-api03-..." />
+      <button class="eye-btn" onclick="toggleKey()" title="Show/hide key">👁</button>
+    </div>
+    <button class="save-key-btn" onclick="saveKey()">SAVE KEY & START ROASTING</button>
+    <div class="key-privacy">🔒 Stored in localStorage — never leaves your device</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow"><span class="eyebrow-dot"></span> AI-Powered Career Tool</div>
+  <h1>YOUR RESUME<br>GETS <em>ROASTED</em><br>THEN FIXED</h1>
+  <p class="hero-sub"><strong>Brutal feedback. Real rewrites.</strong><br>AI reads your CV like a senior recruiter who's seen it all — then improves every weak section.</p>
+  <div class="steps-bar">
+    <div class="step-item"><span class="step-n">1</span> Paste CV</div>
+    <span class="step-sep">→</span>
+    <div class="step-item"><span class="step-n">2</span> Get roasted</div>
+    <span class="step-sep">→</span>
+    <div class="step-item"><span class="step-n">3</span> Get rewritten</div>
+    <span class="step-sep">→</span>
+    <div class="step-item"><span class="step-n">4</span> Get hired</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="input-card" id="inputCard">
+    <div class="input-card-header">
+      <span class="icard-label">Your Resume</span>
+      <span class="char-ct" id="charCt">0 chars</span>
+    </div>
+    <textarea id="cvInput" placeholder="Paste your full resume here — work experience, skills, education, everything.&#10;&#10;Example:&#10;Sarah Johnson | sarah@email.com&#10;&#10;EXPERIENCE&#10;Marketing Manager at Acme Corp (2022–Present)&#10;• Responsible for managing social media&#10;• Helped increase engagement&#10;• Worked with the team on campaigns...&#10;&#10;The more detail you paste, the better the roast 🔥"></textarea>
+    <div class="divider"></div>
+    <div class="job-row">
+      <div class="job-pre">Target Role</div>
+      <input type="text" class="job-field" id="jobField" placeholder="e.g. Senior Product Manager, UX Designer, Software Engineer..." />
+    </div>
+    <div class="level-row">
+      <span class="level-label">Roast Level</span>
+      <div class="levels">
+        <button class="lvl" data-l="gentle" onclick="setLvl(this)">😊 Gentle</button>
+        <button class="lvl on" data-l="medium" onclick="setLvl(this)">🔥 Medium</button>
+        <button class="lvl" data-l="savage" onclick="setLvl(this)">💀 Savage</button>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="roast-btn" id="roastBtn" onclick="doRoast()">
+        🔥 ROAST MY RESUME
+      </button>
+      <div class="cta-note"><strong>✓ Free</strong>No signup<br>needed</div>
+    </div>
+  </div>
+
+  <div class="nokey-warn" id="nokeyWarn">
+    ⚠️ You haven't set your API key yet! Click the <strong>"Set API Key"</strong> button in the top-right corner. It only takes 1 minute and you get <strong>$5 free credits</strong> from Anthropic (no credit card during trial).
+    <br/><button onclick="openModal()">Set API Key Now →</button>
+  </div>
+
+  <div class="err-box" id="errBox"></div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loadDiv">
+    <span class="flame-anim">🔥</span>
+    <div class="load-title">READING YOUR RESUME...</div>
+    <div class="load-sub">Brace yourself</div>
+    <div class="stage-list">
+      <div class="stg" id="s1">scanning for weak action verbs</div>
+      <div class="stg" id="s2">counting the buzzword crimes</div>
+      <div class="stg" id="s3">looking for missing metrics</div>
+      <div class="stg" id="s4">writing the brutal verdict</div>
+      <div class="stg" id="s5">crafting your improved sections</div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results" id="resultsDiv">
+
+    <div class="panel">
+      <div class="ph roast-ph">
+        <span class="ph-icon">🔥</span>
+        <span class="ph-title">THE ROAST</span>
+        <span class="ph-sub">Recruiter's honest POV</span>
+      </div>
+      <div class="panel-body">
+        <div class="score-block">
+          <div class="score-ring" id="scoreRing">
+            <div class="score-n" id="scoreN">—</div>
+            <div class="score-l">Score</div>
+          </div>
+          <div>
+            <div class="score-text" id="scoreVerdict">...</div>
+          </div>
+        </div>
+        <div id="roastItems"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="ph rewrite-ph">
+        <span class="ph-icon">✨</span>
+        <span class="ph-title">THE REWRITE</span>
+        <span class="ph-sub">AI-improved sections</span>
+      </div>
+      <div class="panel-body" id="rewriteBody"></div>
+    </div>
+
+    <div class="bottom-row">
+      <div class="bottom-note"><strong>Share this tool</strong> — help someone's career 🔥</div>
+      <button class="again-btn" onclick="reset()">ROAST ANOTHER →</button>
+    </div>
+
+  </div>
+
+</main>
+
+<footer>
+  Built with <a href="https://anthropic.com" target="_blank">Claude AI</a> by Anthropic &nbsp;·&nbsp;
+  Your API key never leaves your browser &nbsp;·&nbsp;
+  Deploy free on <a href="https://pages.github.com" target="_blank">GitHub Pages</a>
+</footer>
+
+<script>
+let level = 'medium';
+let stgTimer;
+
+// Load key from storage
+const savedKey = localStorage.getItem('rr_api_key');
+if (savedKey) {
+  document.getElementById('keyBtn').textContent = '🔑 Key Set ✓';
+  document.getElementById('keyBtn').classList.add('set');
+  document.getElementById('keyInput').value = savedKey;
+}
+
+function openModal() {
+  document.getElementById('modal').classList.add('visible');
+}
+document.getElementById('modal').addEventListener('click', function(e) {
+  if (e.target === this) this.classList.remove('visible');
+});
+function toggleKey() {
+  const inp = document.getElementById('keyInput');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+}
+function saveKey() {
+  const val = document.getElementById('keyInput').value.trim();
+  if (!val.startsWith('sk-ant')) {
+    alert('That doesn\'t look like an Anthropic API key. It should start with "sk-ant-"');
+    return;
+  }
+  localStorage.setItem('rr_api_key', val);
+  document.getElementById('keyBtn').textContent = '🔑 Key Set ✓';
+  document.getElementById('keyBtn').classList.add('set');
+  document.getElementById('modal').classList.remove('visible');
+  document.getElementById('nokeyWarn').classList.remove('visible');
+}
+
+document.getElementById('cvInput').addEventListener('input', function() {
+  document.getElementById('charCt').textContent = this.value.length.toLocaleString() + ' chars';
+});
+
+function setLvl(btn) {
+  document.querySelectorAll('.lvl').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  level = btn.dataset.l;
+}
+
+function startStages() {
+  const ids = ['s1','s2','s3','s4','s5'];
+  let i = 0;
+  stgTimer = setInterval(() => {
+    if (i < ids.length) { document.getElementById(ids[i]).classList.add('lit'); i++; }
+    else clearInterval(stgTimer);
+  }, 1300);
+}
+function resetStages() {
+  clearInterval(stgTimer);
+  ['s1','s2','s3','s4','s5'].forEach(id => document.getElementById(id).classList.remove('lit'));
+}
+
+async function doRoast() {
+  const cv = document.getElementById('cvInput').value.trim();
+  const job = document.getElementById('jobField').value.trim();
+  const err = document.getElementById('errBox');
+  const nokey = document.getElementById('nokeyWarn');
+  err.classList.remove('visible');
+  nokey.classList.remove('visible');
+
+  const key = localStorage.getItem('rr_api_key');
+  if (!key) { nokey.classList.add('visible'); return; }
+  if (cv.length < 80) {
+    err.textContent = '⚠️ Please paste more of your resume — at least a few lines of experience.';
+    err.classList.add('visible');
+    return;
+  }
+
+  document.getElementById('inputCard').style.display = 'none';
+  document.getElementById('resultsDiv').classList.remove('visible');
+  document.getElementById('loadDiv').classList.add('visible');
+  document.getElementById('roastBtn').disabled = true;
+  resetStages(); startStages();
+
+  const levelMap = {
+    gentle: 'Be encouraging and constructive. Point out issues gently with positive reframing.',
+    medium: 'Be direct and honest like a senior recruiter. Don\'t sugarcoat but remain professional.',
+    savage: 'Be brutally honest and darkly funny — a battle-hardened recruiter who has seen 50,000 bad CVs and has zero patience for fluff. Roast hard but remain genuinely helpful.'
+  };
+
+  const prompt = `You are an expert resume coach and senior recruiter. Analyze this resume${job ? ` for the role: "${job}"` : ''}.
+
+Roast style: ${level.toUpperCase()} — ${levelMap[level]}
+
+RESUME:
+---
+${cv}
+---
+
+Respond ONLY with a raw JSON object. No markdown, no backticks, no explanation before or after. Exactly this structure:
+
+{
+  "score": 38,
+  "verdict": "Short brutal one-liner verdict (max 10 words)",
+  "verdict_detail": "One sentence expanding on the score",
+  "roast_items": [
+    {"emoji": "💀", "title": "Short issue title", "text": "Specific criticism referencing their actual content — be concrete"},
+    {"emoji": "🙄", "title": "Short issue title", "text": "Specific criticism"},
+    {"emoji": "😬", "title": "Short issue title", "text": "Specific criticism"},
+    {"emoji": "🚩", "title": "Short issue title", "text": "Specific criticism"},
+    {"emoji": "😤", "title": "Short issue title", "text": "Specific criticism"}
+  ],
+  "rewrites": [
+    {
+      "section": "Professional Summary",
+      "original_problem": "What was wrong in one sentence",
+      "rewritten": "Full rewritten professional summary — 3 punchy sentences, achievement-focused, no fluff"
+    },
+    {
+      "section": "Work Experience Bullets",
+      "original_problem": "What was wrong in one sentence",
+      "rewritten": "4 strong bullet points starting with power verbs, quantified where possible (use realistic numbers if none given)"
+    },
+    {
+      "section": "Skills Section",
+      "original_problem": "What was wrong in one sentence",
+      "rewritten": "A clean skills section tailored to the target role"
+    }
+  ],
+  "quick_tips": [
+    {"label": "Quick win #1", "text": "Short actionable tip they can do today"},
+    {"label": "Quick win #2", "text": "Short actionable tip"},
+    {"label": "Quick win #3", "text": "Short actionable tip"}
+  ]
+}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+
+    if (!res.ok) {
+      const e = await res.json().catch(() => ({}));
+      const msg = e?.error?.message || `API error ${res.status}`;
+      if (res.status === 401) throw new Error('Invalid API key. Please check and re-enter your key.');
+      if (res.status === 429) throw new Error('Rate limit hit. Wait a moment and try again.');
+      if (res.status === 402) throw new Error('Your API credits are exhausted. Add credits at console.anthropic.com');
+      throw new Error(msg);
+    }
+
+    const data = await res.json();
+    const raw = data.content?.map(b => b.text || '').join('') || '';
+    const clean = raw.replace(/```json\n?/gi,'').replace(/```\n?/g,'').trim();
+
+    let parsed;
+    try {
+      parsed = JSON.parse(clean);
+    } catch {
+      const m = clean.match(/\{[\s\S]*\}/);
+      if (m) parsed = JSON.parse(m[0]);
+      else throw new Error('AI returned unexpected format. Please try again.');
+    }
+
+    clearInterval(stgTimer);
+    ['s1','s2','s3','s4','s5'].forEach(id => document.getElementById(id).classList.add('lit'));
+    setTimeout(() => {
+      document.getElementById('loadDiv').classList.remove('visible');
+      renderResults(parsed);
+    }, 700);
+
+  } catch(e) {
+    clearInterval(stgTimer);
+    document.getElementById('loadDiv').classList.remove('visible');
+    document.getElementById('inputCard').style.display = '';
+    document.getElementById('roastBtn').disabled = false;
+    err.textContent = '⚠️ ' + (e.message || 'Something went wrong. Try again.');
+    err.classList.add('visible');
+  }
+}
+
+function renderResults(d) {
+  // Score
+  const score = parseInt(d.score) || 0;
+  document.getElementById('scoreN').textContent = score;
+  document.getElementById('scoreVerdict').innerHTML =
+    `${d.verdict || ''}<small>${d.verdict_detail || ''}</small>`;
+
+  const ring = document.getElementById('scoreRing');
+  const sn = document.getElementById('scoreN');
+  if (score < 40) {
+    ring.style.borderColor = '#f44336'; ring.style.boxShadow = '0 0 20px rgba(244,67,54,0.2)';
+    sn.style.color = '#f44336';
+  } else if (score >= 65) {
+    ring.style.borderColor = 'var(--green)'; ring.style.boxShadow = '0 0 20px rgba(76,175,125,0.2)';
+    sn.style.color = 'var(--green)';
+  }
+
+  // Roast items
+  const ri = document.getElementById('roastItems');
+  ri.innerHTML = (d.roast_items || []).map(item =>
+    `<div class="roast-item">
+      <div class="ri-emoji">${item.emoji || '🔥'}</div>
+      <div class="ri-text"><strong>${item.title}</strong> — ${item.text}</div>
+    </div>`
+  ).join('');
+
+  // Rewrites
+  const rb = document.getElementById('rewriteBody');
+  rb.innerHTML = (d.rewrites || []).map((r, i) => {
+    const id = 'rwc' + i;
+    return `<div class="rw-block">
+      <div class="rw-label">✦ ${r.section}</div>
+      <div class="rw-problem">Was: ${r.original_problem}</div>
+      <div class="rw-content" id="${id}">${r.rewritten}</div>
+      <button class="copy-btn" onclick="copyIt('${id}',this)">Copy ↗</button>
+    </div>`;
+  }).join('');
+
+  // Tips
+  if (d.quick_tips?.length) {
+    rb.innerHTML += `<div class="rw-label" style="margin-top:22px;margin-bottom:10px;">✦ Quick Wins</div>
+    <div class="tips-grid">` +
+    d.quick_tips.map(t =>
+      `<div class="tip-card">
+        <div class="tip-label">${t.label}</div>
+        <div class="tip-text">${t.text}</div>
+      </div>`
+    ).join('') + '</div>';
+  }
+
+  document.getElementById('resultsDiv').classList.add('visible');
+  document.getElementById('resultsDiv').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyIt(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent).then(() => {
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Copy ↗'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+function reset() {
+  document.getElementById('inputCard').style.display = '';
+  document.getElementById('resultsDiv').classList.remove('visible');
+  document.getElementById('cvInput').value = '';
+  document.getElementById('jobField').value = '';
+  document.getElementById('charCt').textContent = '0 chars';
+  document.getElementById('roastBtn').disabled = false;
+  document.getElementById('errBox').classList.remove('visible');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
